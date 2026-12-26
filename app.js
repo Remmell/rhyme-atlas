@@ -9,8 +9,8 @@ const CFG=Object.assign({name:'Rhyme Atlas',site:'',data:SRC?SRC.replace(/[^/]*$
 const track=(e,p)=>{try{self.gtag?.('event',e,p||{})}catch{}};
 if(!document.querySelector('link[href*="Cormorant+Garamond"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400..800&display=swap';document.head.appendChild(l)}
 const $=i=>document.getElementById('pr-'+i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const LN={en:'English',es:'Spanish',fr:'French',pt:'Portuguese',it:'Italian',de:'German',ht:'Haitian Creole'},LS=Object.keys(LN),PN={n:'noun',v:'verb',a:'adjective',r:'adverb',o:'pronoun'};
-const VOICE={en:'en-US',es:'es-MX',fr:'fr-FR',pt:'pt-BR',it:'it-IT',de:'de-DE',ht:'ht-HT'};
+const LN={en:'English',es:'Spanish',fr:'French',pt:'Portuguese',it:'Italian',de:'German',ht:'Haitian Creole',jm:'Jamaican Patois',hi:'Hindi'},LS=Object.keys(LN),PN={n:'noun',v:'verb',a:'adjective',r:'adverb',o:'pronoun',p:'expression'};
+const VOICE={en:'en-US',es:'es-MX',fr:'fr-FR',pt:'pt-BR',it:'it-IT',de:'de-DE',ht:'ht-HT',jm:'en-JM',hi:'hi-IN'};
 const SKINS=[['onyx','Onyx and gold','#0d0c0a','#d6b06b',0],['sapphire','Midnight sapphire','#070b16','#b9c8ea',1],['emerald','Emerald','#06110c','#d7b46c',1],['bordeaux','Bordeaux','#120709','#dcb977',1]];
 const SECS={rhymes:'Rhymes',syn:'Synonyms and opposites',rel:'Related words',desc:'Describing words',alike:'Sounds alike',cons:'Same consonants'};
 const INS=[['k','Kick'],['s','Snare'],['c','Clap'],['h','Hat'],['o','Open hat'],['b','808']];
@@ -24,7 +24,7 @@ const PRESETS=[
 const KEYS='C C# D D# E F F# G G# A A# B'.split(' ');
 
 ROOT.innerHTML=`<div class="pr-glow"></div>
-<div class="pr-top" role="banner"><h1 class="pr-logo">${esc(CFG.name)}<span class="pr-wave" aria-hidden="true">${[...Array(7)].map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span></h1><p class="pr-tag">Rhymes in seven languages, a writing pad and a beat studio in one place.</p>
+<div class="pr-top" role="banner"><h1 class="pr-logo">${esc(CFG.name)}<span class="pr-wave" aria-hidden="true">${[...Array(7)].map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span></h1><p class="pr-tag">Rhymes in nine languages, a writing pad and a beat studio in one place.</p>
 <div class="row"><a id="pr-donate" class="donate" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.7 1.2 5.4 3 1.7-1.8 3.3-3 5.4-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Support</span></a><button id="pr-help" class="ghost" aria-label="Show the tour" title="Show the tour">?</button><button id="pr-pro" hidden>Go Pro</button><button id="pr-mode" class="ghost mode" aria-label="Switch light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button><button id="pr-gear" class="ghost" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="lbl">Customize</span></button></div></div>
 <div class="pr-ad" data-slot="top" hidden><span>Advertisement</span></div>
 <div class="pr-daily" id="pr-daily"><div class="dw"><span class="small">Word of the day</span><button id="pr-wod" class="wod"></button><span id="pr-wodm" class="small"></span></div><div class="dc"><span class="small">Daily challenge</span><p id="pr-chal"></p><div class="row"><button id="pr-chalgo" class="go">Start the challenge</button><a id="pr-news" class="ghostlink" hidden target="_blank" rel="noopener">Get the word by email</a></div></div><div class="ds"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 1-3.5S9 11 10.5 11C10 7 12 2 12 2zm0 20a7 7 0 0 0 7-7c0-1.2-.3-2.4-.8-3.4"/></svg><b id="pr-streak">0</b><span class="small" id="pr-streakt">day streak</span></div></div>
@@ -58,7 +58,7 @@ ROOT.innerHTML=`<div class="pr-glow"></div>
 </div>
 <div class="card" id="pr-find" role="region" aria-label="Rhyme finder">
 <form id="pr-form"><div class="qwrap"><input id="pr-q" aria-label="Word or phrase" placeholder="Any word, any language" autocomplete="off" autocapitalize="off" role="combobox" aria-expanded="false" aria-controls="pr-sugg"><ul id="pr-sugg" role="listbox" hidden></ul></div><button class="go">Find</button></form>
-<div class="pr-head"><h2 id="pr-hw">Loading the dictionary</h2><p id="pr-hd" class="small">Seven languages, matched by sound.</p><div id="pr-alt" class="row"></div></div>
+<div class="pr-head"><h2 id="pr-hw">Loading the dictionary</h2><p id="pr-hd" class="small">Nine languages, matched by sound.</p><div id="pr-alt" class="row"></div></div>
 <div id="pr-load"><i></i></div>
 <svg id="pr-map" role="img" aria-label="Rhyme map: tap a word to add it to your verse" hidden></svg>
 <div class="pr-bar"><div id="pr-langs" role="group" aria-label="Languages to show"></div><button id="pr-refine" aria-expanded="false">Refine</button></div>
@@ -124,9 +124,9 @@ ROOT.innerHTML=`<div class="pr-glow"></div>
 
 // ---- settings and plan
 const CK='polyrhyme.cfg.v2';
-const DEF={mode:'dark',skin:'onyx',fs:18,pfont:'serif',layout:'side',per:16,langs:LS,secs:{rhymes:1,syn:1,rel:1,desc:1,alike:1,cons:0},open:{rhymes:1,syn:1,rel:0,desc:0,alike:0,cons:0},marks:1,syl:1,follow:1,quick:1,map:1,studio:1,motion:1,studioOpen:0,beat:0,grid:null,key:null,vol:80};
+const DEF={mode:'dark',skin:'onyx',fs:18,pfont:'serif',layout:'side',per:16,langs:['en'],secs:{rhymes:1,syn:1,rel:1,desc:1,alike:1,cons:0},open:{rhymes:1,syn:1,rel:0,desc:0,alike:0,cons:0},marks:1,syl:1,follow:1,quick:1,map:1,studio:1,motion:1,studioOpen:0,beat:0,grid:null,key:null,vol:80};
 let cfg={...DEF};try{const c=JSON.parse(localStorage.getItem(CK));if(c)cfg={...DEF,...c,secs:{...DEF.secs,...c.secs},open:{...DEF.open,...c.open}}}catch{}
-cfg.langs=cfg.langs.filter(l=>LS.includes(l));if(!cfg.langs.length)cfg.langs=LS;if(cfg.skin==='ivory'){cfg.skin='onyx';cfg.mode='light'}if(!cfg.big){cfg.big=1;if(cfg.fs<18)cfg.fs=18}
+if(!cfg.lv){cfg.lv=2;cfg.langs=['en']}cfg.langs=cfg.langs.filter(l=>LS.includes(l));if(!cfg.langs.length)cfg.langs=['en'];if(cfg.skin==='ivory'){cfg.skin='onyx';cfg.mode='light'}if(!cfg.big){cfg.big=1;if(cfg.fs<18)cfg.fs=18}
 const keep=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch{}};
 const PK='polyrhyme.pro';let pro=false;try{pro=localStorage.getItem(PK)==='1'}catch{}
 const gated=()=>!!CFG.proUrl&&!pro;
@@ -147,11 +147,11 @@ const SP={i:'ee','ɪ':'ih',e:'eh','ɛ':'eh','æ':'a',a:'ah','ɑ':'ah','ɔ':'aw',
 const say=r=>{const c=r.c,v=[];for(let i=0;i<c.length;i++)if(isV(c[i]))v.push(i);const cut=[0];for(let i=1;i<v.length;i++){const g=v[i]-v[i-1]-1;cut.push(g<2?v[i]-g:v[i]-(('rlRwj'.includes(c[v[i]-1])||/tʃ|dʒ/.test(c.slice(v[i]-2,v[i])))?2:1))}let o='';cut.forEach((a,i)=>{const t=[...c.slice(a,cut[i+1]??c.length)].map(z=>SP[z]||z).join('').replace('tsh','ch').replace('dzh','j').replace(/err$/,'er');const s=v[i]===r.st;if(s)o+='<u>';o+=(i?'-':'')+esc(s?t.toUpperCase():t)});return o+'</u>'};
 
 // ---- data: English loads first so search works in seconds; the other languages and meanings follow
-let W=[],S=[],ADJ=new Map,IX=Object.fromEntries(LS.map(l=>[l,new Map])),BYS=null,ready=false,have=new Set;
+let W=[],S=[],ADJ=new Map,IX=Object.fromEntries(LS.map(l=>[l,new Map])),BYS=null,ready=false,have=new Set,asked=new Set; const need=()=>{for(const l of on){if(l==='en'||asked.has(l))continue;asked.add(l);const f='words-'+l+'.json';$('load').hidden=false;get(f,prog(f)).then(w=>{addRows(w);have.add(l);refresh();drawDaily();if([...on].every(x=>have.has(x)))$('load').hidden=true}).catch(e=>{asked.delete(l);fail(e)})}};
 const get=async(u,on)=>{const r=await fetch(CFG.data+u);if(!r.ok)throw Error(u+' '+r.status);const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;on(n)}return JSON.parse(await new Blob(a).text())};
-const SIZES={'words-en.json':2913589,'words-es.json':1595337,'words-fr.json':1559654,'words-pt.json':1665709,'words-it.json':1707341,'words-de.json':1824170,'words-ht.json':35892,'senses.json':6371144,'adjectives.json':176221},TOT=Object.values(SIZES).reduce((a,b)=>a+b,0),got={};
-const prog=f=>n=>{got[f]=n;const t=Object.values(got).reduce((a,b)=>a+b,0);$('load').firstChild.style.width=Math.min(100,t/TOT*100)+'%';if(!ready)$('hd').textContent=Math.min(99,Math.round((got['words-en.json']||0)/SIZES['words-en.json']*100))+'% · getting the English dictionary ready'};
-const addRows=rows=>{for(const a of rows){const r=mk(a);W.push(r);if(!IX[r.l].has(r.w))IX[r.l].set(r.w,r);if(BYS)for(const i of r.s){const t=BYS.get(i);t?t.push(r):BYS.set(i,[r])}}BARE=null};
+const SIZES={'words-jm.json':9918,'words-hi.json':190706,'words-en.json':2913589,'words-es.json':1595337,'words-fr.json':1559654,'words-pt.json':1665709,'words-it.json':1707341,'words-de.json':1824170,'words-ht.json':35892,'senses.json':6388264,'adjectives.json':176221},TOT=Object.values(SIZES).reduce((a,b)=>a+b,0),got={};
+const prog=f=>n=>{got[f]=n;const t=Object.values(got).reduce((a,b)=>a+b,0);$('load').firstChild.style.width=Math.min(100,t/Object.keys(got).reduce((a,k)=>a+(SIZES[k]||1),0)*100)+'%';if(!ready)$('hd').textContent=Math.min(99,Math.round((got['words-en.json']||0)/SIZES['words-en.json']*100))+'% · getting the English dictionary ready'};
+const addRows=rows=>{for(const a of rows){const r=mk(a);W.push(r);if(!IX[r.l].has(r.w))IX[r.l].set(r.w,r);if(r.n&&!IX[r.l].has(r.n))IX[r.l].set(r.n,r);if(BYS)for(const i of r.s){const t=BYS.get(i);t?t.push(r):BYS.set(i,[r])}}BARE=null};
 let rr;const refresh=()=>{clearTimeout(rr);rr=setTimeout(()=>{if(cur&&!cur.pat){const k=cur;setCur(k)}else if(cur)run();paint()},250)};
 const find=(w,l)=>IX[l]?.get(w);
 const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
@@ -159,7 +159,7 @@ let BARE=null;
 const rowsFor=w=>{const a=LS.map(l=>find(w,l)).filter(Boolean);if(a.length)return a;if(!BARE){BARE=new Map;for(const r of W)if(r.l!=='en'){const b=bare(r.w);if(b!==r.w){const t=BARE.get(b);t?t.push(r):BARE.set(b,[r])}}}return(BARE.get(bare(w))||[]).slice(0,4)};
 const guess=(w,l='en')=>{const ps=w.split(/\s+/);if(ps.length>1){const r=ps.map(x=>find(x,l)||rowsFor(x)[0]||guess(x,l)).filter(Boolean);if(!r.length)return null;const c=r.map(x=>x.c).join(''),z=r[r.length-1];return mk([w,z.l,c,c.length-z.c.length+z.st,0,[],0])}
 for(let i=1;i<=w.length-2;i++){const t=w.slice(i);let r=null;for(const x of W)if((x.l===l||l==='en'&&i>w.length-3)&&x.w.endsWith(t)&&!x.w.includes(' ')){r=x;break}if(r)return Object.assign(mk([w,r.l,r.c,r.st,0,[],0]),{guess:r.w})}return null};
-const GM=new Map;const mk=a=>({w:a[0],l:a[1],c:a[2],st:a[3],z:a[4]/10,s:a[5],lem:a[6],d:a[7]||a[0],get x(){return this._x||=seg(this.c,this.st)}});
+const GM=new Map;const mk=a=>({w:a[0],l:a[1],c:a[2],st:a[3],z:a[4]/10,s:a[5],lem:a[6],d:a[7]||a[0],n:a[8]||'',get x(){return this._x||=seg(this.c,this.st)}});
 const FN=new Set(("the a an and or but of to in on at for with i you he she it we they me my your his her its our is am are was were be been do does did have has had that this so if as by from not no just la el los las un una y o de en que se lo le les mi tu su es por para con no si me te yo le et un une des du je tu il elle on nous que qui ne pas ce se dans sur au est e um uma os as do da no na eu não com em il lo gli di che non è per io mio ma i'm it's don't "+
 "der die das den dem des und ist ich du er sie es wir ihr nicht ein eine einen zu mit von auf für im mir mich dich mein dein mwen ou li nou yo nan ak pou se pa te ap ki sa yon m w l").split(' '));
 
@@ -197,13 +197,13 @@ d.querySelector('.n').textContent=R.o.length?R.o.length.toLocaleString():'none';
 const sub=k==='rhymes'&&R.o.length?`<p class="small" style="margin:0 0 6px">${breakdown(R.o)}</p>`:'';
 const empty=!S.length&&!['rhymes','alike','cons','match'].includes(k)?'Loading meanings… this fills in by itself.':k==='desc'?'No describing words for this one. Try a common noun such as street or night.':k==='rhymes'?'Nothing matches. Loosen a filter or turn on more languages.':'Nothing here for this word.';
 d.querySelector('.body').innerHTML=R.o.length?sub+`<div class="tiles">${R.o.slice(0,R.shown).map((a,i)=>tile(k,R,a,i)).join('')}</div>`+(R.o.length>R.shown?`<button class="mb" data-a="more">Show more</button>`:''):`<p class="small">${empty}</p>`};
-const CODE={en:'EN',es:'ES',fr:'FR',pt:'PT',it:'IT',de:'DE',ht:'HT'};
+const CODE={en:'EN',es:'ES',fr:'FR',pt:'PT',it:'IT',de:'DE',ht:'HT',jm:'JM',hi:'HI'};
 const short=r=>{const s=S[r.s[0]];if(!s)return r.lem?'form of '+r.lem:'';if(r.l!=='en'){const t=trans(r);if(t)return t}else{const y=s[4].filter(x=>x.toLowerCase()!==r.w).slice(0,2).join(', ');if(y)return y}const g=s[1].split(/[;(]/)[0].trim();return g.length>58?g.slice(0,56).replace(/\s\S*$/,'')+'…':g};
 const badge=(k,a)=>k==='rhymes'?(a.p>=97?'<b class="pf">Perfect</b>':`<b>${Math.round(a.p)}%</b>`):a.why?`<b>${esc(a.why)}</b>`:'';
-const tile=(k,R,a,i)=>{const r=a.r;return`<div class="tile" data-i="${i}" style="--d:${Math.max(0,Math.min(i-(R.from||0),18))};--lc:var(--${r.l})"><button class="tw" data-a="open" aria-label="${esc(r.d)}, ${LN[r.l]}. Show details"><span class="tt${r.d.length>12?' xl':r.d.length>8?' l':''}" lang="${r.l}">${esc(r.d)}</span><span class="tm"><i></i>${CODE[r.l]}${badge(k,a)}</span><span class="td">${esc(short(r))}</span></button><button class="tadd" data-a="add" aria-label="Add ${esc(r.d)} to the verse">+</button></div>`};
+const tile=(k,R,a,i)=>{const r=a.r;return`<div class="tile" data-i="${i}" style="--d:${Math.max(0,Math.min(i-(R.from||0),18))};--lc:var(--${r.l})"><button class="tw" data-a="open" aria-label="${esc(r.d)}, ${LN[r.l]}. Show details"><span class="tt${r.d.length>12?' xl':r.d.length>8?' l':''}" lang="${r.l}">${esc(r.d)}</span>${r.n?`<span class="tn" lang="${r.l}">${esc(r.n)}</span>`:''}<span class="tm"><i></i>${CODE[r.l]}${badge(k,a)}</span><span class="td">${esc(short(r))}</span></button><button class="tadd" data-a="add" aria-label="Add ${esc(r.d)} to the verse">+</button></div>`};
 let sheet=null;
 const openCard=(k,a)=>{const r=a.r;sheet=a;const b=badge(k,a);
-$('cw').textContent=r.d;$('cw').lang=r.l;$('cm').innerHTML=tag(r.l).replace('class="tag"','class="tag" style="margin:0"')+`<span class="say">${say(r)}</span>`+(b?`<span class="cb">${b}</span>`:'');
+$('cw').textContent=r.d+(r.n?' · '+r.n:'');$('cw').lang=r.l;$('cm').innerHTML=tag(r.l).replace('class="tag"','class="tag" style="margin:0"')+`<span class="say">${say(r)}</span>`+(b?`<span class="cb">${b}</span>`:'');
 $('cs').innerHTML=r.s.length&&S.length?r.s.map(i=>`<li><em>${PN[S[i][0]]||''}</em>${r.l==='en'?'':' <strong>'+esc(S[i][4].slice(0,3).join(', '))+'</strong> ·'} ${esc(S[i][1])}</li>`).join(''):`<li>${r.lem?'A form of '+esc(r.lem)+'.':'No definition for this word yet.'}</li>`;
 $('chear').hidden=!self.speechSynthesis;$('card').showModal()};
 const uniq=o=>{const z=new Set;return o.filter(a=>!z.has(a.r.d.toLowerCase())&&z.add(a.r.d.toLowerCase()))};
@@ -238,7 +238,7 @@ if(!r){cur=null;$('hw').textContent=w;$('hd').textContent='No match for that spe
 if(a.length>1)$('alt').innerHTML='<span class="small">Also in</span>'+a.map((x,i)=>`<button data-k="${i}" aria-pressed="${x===r}">${LN[x.l]}${x.w!==w?' '+esc(x.d):''}</button>`).join('');
 $('alt').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k==null)return;for(const b of $('alt').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===k);setCur(a[k])};setCur(r)};
 $('form').onsubmit=e=>{e.preventDefault();look($('q').value)};
-$('langs').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;on.has(l)?on.delete(l):on.add(l);if(!on.size)on=new Set(LS);cfg.langs=[...on];keep();syncLangs();if(cur?.pat)look($('q').value);else run()};
+$('langs').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;on.has(l)?on.delete(l):on.add(l);if(!on.size)on=new Set(['en']);cfg.langs=[...on];keep();syncLangs();need();if(cur?.pat)look($('q').value);else run()};
 const syncLangs=()=>{for(const b of $('langs').children)b.setAttribute('aria-pressed',on.has(b.dataset.l));for(const c of $('plangs').querySelectorAll('input'))c.checked=on.has(c.value)};
 $('refine').onclick=()=>{const h=!$('filters').hidden;$('filters').hidden=h;$('refine').setAttribute('aria-expanded',!h)};
 for(const i of['close','syl','pos','sort'])$(i).onchange=run;
@@ -249,7 +249,7 @@ if(btn.dataset.a==='more'){R.from=R.shown;R.shown+=cfg.per*2;fill(d);return}
 const t=btn.closest('.tile');if(!t)return;const a=R.o[+t.dataset.i];
 if(btn.dataset.a==='add'){insert(a.r.d);btn.classList.add('ok');btn.textContent='✓';setTimeout(()=>{btn.classList.remove('ok');btn.textContent='+'},1200)}
 else openCard(k,a)};
-const hear=r=>{const u=new SpeechSynthesisUtterance(r.w),vv=speechSynthesis.getVoices();let v=vv.find(v=>v.lang.replace('_','-').startsWith(r.l));if(!v&&r.l==='ht')v=vv.find(v=>v.lang.startsWith('fr'));u.lang=v?.lang||VOICE[r.l];u.voice=v||null;speechSynthesis.cancel();speechSynthesis.speak(u)};
+const hear=r=>{const u=new SpeechSynthesisUtterance(r.w),vv=speechSynthesis.getVoices();let v=vv.find(v=>v.lang.replace('_','-').startsWith(r.l));if(!v&&r.l==='ht')v=vv.find(v=>v.lang.startsWith('fr'));if(!v&&r.l==='jm')v=vv.find(v=>/^en-(JM|GB)/.test(v.lang.replace('_','-')))||vv.find(v=>v.lang.startsWith('en'));u.lang=v?.lang||VOICE[r.l];u.voice=v||null;speechSynthesis.cancel();speechSynthesis.speak(u)};
 $('cadd').onclick=()=>{insert(sheet.r.d);$('card').close()};
 $('clook').onclick=()=>{$('card').close();look(sheet.r.w,sheet.r.l);$('find').scrollIntoView({block:'start',behavior:'smooth'})};
 $('chear').onclick=()=>hear(sheet.r);
@@ -400,7 +400,7 @@ $('lay').onclick=e=>{const v=e.target.dataset.v;if(v)setc('layout',v,'map')};
 $('per').onclick=e=>{const v=e.target.dataset.v;if(v)setc('per',+v,'run')};
 $('fsz').oninput=()=>setc('fs',+$('fsz').value,'paint');
 for(const o of OPTS)$('o_'+o).onchange=e=>setc(o,e.target.checked?1:0,o==='marks'?'paint':o==='quick'?'quick':o==='map'?'map':0);
-$('plangs').onchange=e=>{const l=e.target.value;e.target.checked?on.add(l):on.delete(l);if(!on.size)on=new Set(LS);cfg.langs=[...on];keep();syncLangs();run()};
+$('plangs').onchange=e=>{const l=e.target.value;e.target.checked?on.add(l):on.delete(l);if(!on.size)on=new Set(['en']);cfg.langs=[...on];keep();syncLangs();need();run()};
 $('psecs').onchange=e=>{cfg.secs[e.target.value]=e.target.checked?1:0;keep();run()};
 $('reset').onclick=()=>{cfg=JSON.parse(JSON.stringify(DEF));on=new Set(LS);keep();apply();loadPreset(0);run();paint()};
 apply();ads();$('studio').open=!!cfg.studioOpen;
@@ -488,7 +488,7 @@ if(Array.isArray(CFG.gear)&&CFG.gear.length){$('gear-box').hidden=false;$('gear-
 
 // ---- first-visit tour
 const TOUR=[['Write on the left','Type your verse. Numbers count syllables and matching colours show what rhymes. Tap any word to find rhymes for it.','<path d="M6 8h20M6 14h20M6 20h12"/><path d="M24 22l4-4 3 3-4 4h-3z"/>'],
-['Rhyme on the right','Search any word in seven languages. Tap a word on the rhyme map or the + on a card to drop it into your verse. Tap a card for its full meaning.','<circle cx="18" cy="16" r="5"/><circle cx="6" cy="8" r="2.5"/><circle cx="30" cy="8" r="2.5"/><circle cx="6" cy="26" r="2.5"/><circle cx="30" cy="26" r="2.5"/><path d="M8 9l6 4M28 9l-6 4M8 25l6-5M28 25l-6-5"/>'],
+['Rhyme on the right','Search any word in nine languages. Tap a word on the rhyme map or the + on a card to drop it into your verse. Tap a card for its full meaning.','<circle cx="18" cy="16" r="5"/><circle cx="6" cy="8" r="2.5"/><circle cx="30" cy="8" r="2.5"/><circle cx="6" cy="26" r="2.5"/><circle cx="30" cy="26" r="2.5"/><path d="M8 9l6 4M28 9l-6 4M8 25l6-5M28 25l-6-5"/>'],
 ['Practise in the Studio','Open the Studio for beats, freestyle word drops and recording a take. Save your verse as a PDF or share it as an image. Come back daily for the word of the day.','<rect x="5" y="10" width="26" height="16" rx="3"/><path d="M10 15v6M15 13v10M20 16v4M25 14v8"/>']];
 let ts=0;const drawTour=()=>{const[t,b,ic]=TOUR[ts];$('tsl').innerHTML=`<svg class="tic" viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><p class="small">Step ${ts+1} of ${TOUR.length}</p><h2 id="pr-tt">${t}</h2><p>${b}</p>`;$('tdots').innerHTML=TOUR.map((_,i)=>`<i class="${i===ts?'on':''}"></i>`).join('');$('tnext').textContent=ts===TOUR.length-1?'Start writing':'Next'};
 const tour=()=>{ts=0;drawTour();$('tour').showModal()};
@@ -497,7 +497,7 @@ $('tour').addEventListener('close',()=>{cfg.toured=1;keep()});
 $('help').onclick=tour;$('tourbtn').onclick=()=>{$('prefs').close();tour()};
 
 // ---- small API used by the post generator and for testing
-self.RhymeAtlasAPI={ready:()=>new Promise(r=>{const t=setInterval(()=>{if(ready&&S.length&&have.size===LS.length){clearInterval(t);r(true)}},200)}),
+self.RhymeAtlasAPI={ready:()=>new Promise(r=>{const t=setInterval(()=>{if(ready&&S.length&&[...on].every(l=>have.has(l))){clearInterval(t);r(true)}},200)}),
 rhymes:(w,l)=>{look(w,l);const o=list('rhymes').o;return{word:cur.d,lang:cur.l,n:cur.x.n,say:say(cur).replace(/<[^>]+>/g,''),def:short(cur),gloss:S[cur.s[0]]?.[1]||'',list:o.slice(0,400).map(a=>({w:a.r.d,l:a.r.l,p:Math.round(a.p),z:a.r.z,n:a.r.x.n,m:short(a.r),pos:S[a.r.s[0]]?.[0]||''}))}}};
 
 // ---- start
@@ -507,6 +507,6 @@ const fail=e=>{console.error(e);if(!ready){$('hw').textContent='The dictionary d
 const first=get('words-en.json',prog('words-en.json')).then(w=>{addRows(w);have.add('en');ready=true;$('hd').textContent='';look($('q').value||back.q||ROOT.dataset.q||CFG.q||'mention',back.l||ROOT.dataset.lang||'en');drawDaily();paint();if(!cfg.toured)setTimeout(tour,700)});
 const meanings=Promise.all([get('senses.json',prog('senses.json')),get('adjectives.json',prog('adjectives.json'))]);
 first.then(()=>meanings).then(([s2,a2])=>{S=s2;ADJ=new Map(a2);BYS=new Map;for(const r of W)for(const i of r.s){const t=BYS.get(i);t?t.push(r):BYS.set(i,[r])}drawDaily();refresh()}).catch(fail);
-first.then(()=>Promise.all(LS.filter(l=>l!=='en').map(l=>get('words-'+l+'.json',prog('words-'+l+'.json')).then(w=>{addRows(w);have.add(l);refresh();drawDaily();if(have.size===LS.length){$('load').hidden=true}})))).catch(fail);
+first.then(()=>{if(cfg.langs.every(l=>l==='en'))$('load').hidden=true;need()}).catch(fail);
 first.catch(fail);
 })();
